@@ -1,0 +1,21 @@
+[package]
+name = "zarish-cli"
+description = "The zarish command"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "zarish"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+zarish-server = { workspace = true }
+zarish-store = { workspace = true }

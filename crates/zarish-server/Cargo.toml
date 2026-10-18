@@ -1,0 +1,23 @@
+[package]
+name = "zarish-server"
+description = "Axum application: /fhir, /api/v1, the MCP host and well-known metadata"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+zarish-audit = { workspace = true }
+zarish-auth = { workspace = true }
+zarish-fhir-model = { workspace = true }
+zarish-fhir-search = { workspace = true }
+zarish-fhir-validate = { workspace = true }
+zarish-problem = { workspace = true }
+zarish-store = { workspace = true }
+zarish-sync = { workspace = true }

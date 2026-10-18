@@ -1,0 +1,17 @@
+[package]
+name = "zarish-sync"
+description = "Change log, LAN peers and the conflict review queue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+zarish-proto = { workspace = true }
+zarish-store = { workspace = true }

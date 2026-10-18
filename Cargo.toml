@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+repository = "https://github.com/zarishhealth/core"
+authors = ["ZarishHealth maintainers"]
+publish = false
+
+# Every path dependency is declared here with a version as well, so no crate can
+# introduce a version wildcard that `cargo deny` would reject.
+[workspace.dependencies]
+zarish-audit = { path = "crates/zarish-audit", version = "0.1.0" }
+zarish-auth = { path = "crates/zarish-auth", version = "0.1.0" }
+zarish-cli = { path = "crates/zarish-cli", version = "0.1.0" }
+zarish-crypto = { path = "crates/zarish-crypto", version = "0.1.0" }
+zarish-fhir-model = { path = "crates/zarish-fhir-model", version = "0.1.0" }
+zarish-fhir-search = { path = "crates/zarish-fhir-search", version = "0.1.0" }
+zarish-fhir-validate = { path = "crates/zarish-fhir-validate", version = "0.1.0" }
+zarish-geo = { path = "crates/zarish-geo", version = "0.1.0" }
+zarish-hl7 = { path = "crates/zarish-hl7", version = "0.1.0" }
+zarish-problem = { path = "crates/zarish-problem", version = "0.1.0" }
+zarish-proto = { path = "crates/zarish-proto", version = "0.1.0" }
+zarish-registration = { path = "crates/zarish-registration", version = "0.1.0" }
+zarish-server = { path = "crates/zarish-server", version = "0.1.0" }
+zarish-store = { path = "crates/zarish-store", version = "0.1.0" }
+zarish-sync = { path = "crates/zarish-sync", version = "0.1.0" }
+zarish-terminology = { path = "crates/zarish-terminology", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

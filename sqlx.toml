@@ -1,0 +1,10 @@
+# SQLx configuration, read by sqlx-cli and by the `query!()` macros.
+# Reference: https://docs.rs/sqlx/latest/sqlx/_config/
+
+[common]
+# Keep the default variable name so a developer shell and CI agree.
+database-url-var = "DATABASE_URL"
+
+# Migrations are per backend, and are run with an explicit source:
+#   sqlx migrate run --source migrations/sqlite
+#   sqlx migrate run --source migrations/postgres
