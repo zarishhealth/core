@@ -28,6 +28,22 @@ scripts/check.sh fmt test       # one or more named checks
 No CI workflow is committed: validation runs on the machine that made the change,
 and a check whose tool is missing is reported as skipped, never as passing.
 
+## Run the server foundation
+
+`zarish-server` reads its listener address from `ZARISH_BIND`. The default is
+`127.0.0.1:8080`, which keeps a local development server off the network unless a
+different address is configured.
+
+```sh
+ZARISH_BIND=127.0.0.1:8080 cargo run -p zarish-server --locked
+```
+
+`GET /livez` returns `204 No Content` when the process is running. `GET /readyz`
+returns `503 Service Unavailable` until storage migrations and required dependencies
+mark the application ready. Every response includes a generated UUIDv7 `x-request-id`.
+The server exits with a configuration error when `ZARISH_BIND` is not a valid socket
+address and waits for `Ctrl-C` for graceful shutdown.
+
 Migrations are kept per backend and run with an explicit source:
 
 ```sh

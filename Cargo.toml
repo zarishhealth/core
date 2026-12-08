@@ -14,6 +14,11 @@ publish = false
 # Every path dependency is declared here with a version as well, so no crate can
 # introduce a version wildcard that `cargo deny` would reject.
 [workspace.dependencies]
+axum = "0.8.9"
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+uuid = { version = "1.29.3", features = ["v7"] }
 zarish-audit = { path = "crates/zarish-audit", version = "0.1.0" }
 zarish-auth = { path = "crates/zarish-auth", version = "0.1.0" }
 zarish-cli = { path = "crates/zarish-cli", version = "0.1.0" }
